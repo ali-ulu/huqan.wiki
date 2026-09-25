@@ -1,7 +1,8 @@
 # ExperienceJournal rollback consistency
 
 Source: `main` at `c7143edf5f4507feb793e9289e41bdee1f498664`, 2026-09-25.
-Related: HUQAN #2375 (write-cost gate), #2377 (journal), #2378 (runtime seams).
+Tracked as [#2894](https://github.com/ali-ulu/huqan/issues/2894). Related:
+#2375 (write-cost gate), #2377 (journal), #2378 (runtime seams).
 
 ## Observed failure
 
