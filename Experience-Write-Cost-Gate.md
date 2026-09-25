@@ -11,11 +11,19 @@ disabled-path evidence before production acceptance.
 `lib/experience/journal.js` injects the existing `storage.js` SQLite
 transaction seam. The writer assigns a per-run sequence in the transaction;
 the store commits an acknowledged row atomically. In-memory contract tests
-do not measure disk durability. The benchmark must record actual SQLite
-`journal_mode`, `synchronous`, filesystem, device, Node version, process
-architecture and storage configuration. A changed SQLite mode invalidates
-the prior performance result. Include hash computation, transaction waiting,
-commit/fsync and read-after-restart in the cost profile.
+do not measure disk durability. On this source baseline, `storage.js` calls
+`applySqliteDurability(this.db, 'RESUMABLE')`: the shared policy sets WAL and
+`synchronous=NORMAL`, explicitly **no fsync on every commit**. That policy was
+chosen for resumable checkpoints, while Experience is proposed as an
+immutable evidence source. The owner must decide whether acknowledged
+Experience events need power-cut durability; if yes, the chosen connection or
+write boundary must use the EVIDENCE/FULL class, and the cost must be measured
+again. Do not treat a process-restart test as proof against power loss.
+The benchmark must record actual SQLite `journal_mode`, `synchronous`,
+filesystem, device, Node version, process architecture and storage
+configuration. A changed SQLite mode invalidates the prior performance
+result. Include hash computation, transaction waiting, commit/fsync when
+present, and read-after-restart in the cost profile.
 
 ## Proposed initial engineering budget
 
