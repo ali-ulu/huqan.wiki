@@ -43,6 +43,25 @@ compare them with measured baseline distributions, hardware and load, then
 record any changed limit in an owner-approved policy. Passing a synthetic
 SQLite microbenchmark does not pass the real-run gate.
 
+## Preliminary SQLite measurement (not a real run)
+
+Observed 2026-09-25 on Windows / Node v22.22.0 at source
+`c7143edf5f4507feb793e9289e41bdee1f498664`: actual
+`createExperienceJournal({store})`, `better-sqlite3`, file-backed temporary
+database, WAL, one transaction per append, 500 sequential events in each of
+three fresh databases per mode. Each timing includes journal validation/hash,
+transaction and acknowledgment; it does not include agent execution,
+concurrency, full `HuqanStorage`, queueing or power-cut testing.
+
+| SQLite mode | Three run medians (ms/event) | Three run p99s (ms/event) |
+| --- | --- | --- |
+| `synchronous=NORMAL` (current `storage.js` class) | 0.1743, 0.1879, 0.1682 | 0.8633, 1.2246, 0.6246 |
+| `synchronous=FULL` (evidence-class comparison) | 0.6292, 0.6256, 0.7667 | 1.3410, 1.3064, 1.5086 |
+
+This narrow measurement makes the durability choice measurable, but it cannot
+answer #2375's median/p99 events per **real run**, added run wall-clock,
+saturation behavior or disabled-path cost. Those remain open.
+
 ## Measurement protocol
 
 1. On the chosen store, instrument monotonic timings for queue wait,
