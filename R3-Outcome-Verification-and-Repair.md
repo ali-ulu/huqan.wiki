@@ -191,3 +191,17 @@ units. #2375 needs measured real-run write/verification cost. Design issue
 closure records this specification and its source-gap matrix; runtime issue
 closure requires exact-SHA tests, mutation/fault cases, full CI and a real
 workflow trace. No legacy Experience is backfilled from executor claims.
+
+## Design status v0.1 — 2026-09-25
+
+The Phase 3 and Phase 5 rules above are the v0.1 design decisions for #2380
+and #2381. In particular, **three repair attempts per original run** and
+**1 s, 2 s, 4 s backoff** are selected as the initial policy, not an
+implementation claim. A later change needs an explicit policy revision and
+tests; a restart cannot select a new allowance. A verifier that is unavailable,
+over its configured deadline, or unable to prove an independent source of
+truth produces `unknown` and no positive learning. The verifier deadline and
+cost budget must be configured and measured for each pilot before production
+admission; this specification does not present an unmeasured latency number
+as an observed safe threshold. #2389 and #2391 remain the runtime delivery
+and evidence gates after the design issues close.
