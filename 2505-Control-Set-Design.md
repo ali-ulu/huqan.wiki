@@ -6,8 +6,10 @@ This is a design record, not an enabled policy and not completion of #2505.
 Live source and CI outrank this Wiki page.
 
 Canonical text: `docs/adr/0008-control-set-policy-design.md` in the main
-repository (transcribed from the Codex decision design). This page is the
-Wiki index entry for it.
+repository (transcribed from the Codex decision design). Resolved policy
+v0.1: `docs/adr/0009-control-set-policy-v01.md` (uncalibrated; enforcement
+needs replay evidence plus a signed version). This page is the
+Wiki index entry for both.
 
 ## Status
 
