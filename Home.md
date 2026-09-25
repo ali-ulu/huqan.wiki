@@ -18,6 +18,7 @@ HUQAN evaluates evidence, provenance, scope, risk, policy, and approval requirem
 - [MCP & External Agent Integration](MCP-and-External-Agent-Integration)
 - [Security Model](Security-Model)
 - [Limits & Guarantees](Limits-and-Guarantees)
+- [Agent design decisions and live work](Agent-Design-Decisions)
 
 ## The shortest mental model
 

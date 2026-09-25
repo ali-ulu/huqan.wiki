@@ -9,6 +9,7 @@
 - [MCP & External Agent Integration](MCP-and-External-Agent-Integration)
 - [Security Model](Security-Model)
 - [Limits & Guarantees](Limits-and-Guarantees)
+- [Agent design decisions](Agent-Design-Decisions)
 
 ---
 
