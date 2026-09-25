@@ -104,3 +104,36 @@ saturation behavior or disabled-path cost. Those remain open.
 The production part of #2375 remains open until these measurements and tests
 exist on the actual #2378 runtime path. This plan removes the budget/ceiling
 ambiguity without laundering a target into a measured result.
+
+## Reconciliation with merged #2893 — 2026-09-25
+
+PR #2893 added `lib/experience/write-cost-budget.js` and its test to main.
+Its design-stage **sample** ceiling is 5 ms median append, 4 KiB median event,
+and 2000 events per run. The evaluator is a pure function; it has no
+production caller. Its `REFUSE` result is not a runtime refusal, timeout,
+queue, or backpressure mechanism. The 2000-event ceiling is not a measured
+p99 run count. #2893's measurements (Node 24.21.0, three runs of 2000
+sequential appends) reported median 0.082 ms for RESUMABLE and 1.303 ms for
+EVIDENCE; they do not supersede the p99 SQLite samples above because the
+method and statistic differ.
+
+The proposed 50 ms event p99 and 15%/25% run-overhead limits above are
+**production acceptance hypotheses**, not the same gate as #2893's 5 ms
+design-stage median check. No production run can be admitted or refused by
+either number until #2378 wires the measurements and a separately tested
+enforcement point. For a synchronous writer, saturation blocks the caller;
+the previously proposed 100-item queue and 250 ms append deadline are not
+implemented and are withdrawn as current behavior claims. A deadline requires
+a concrete interruptible write boundary; adding a timer around synchronous
+`better-sqlite3` would not enforce it.
+
+Durability decision for production acceptance: an acknowledged immutable
+Experience event must use the repository's EVIDENCE/FULL class, or an
+equivalent independently demonstrated power-cut-durable boundary. The current
+shared `storage.js` connection remains RESUMABLE/NORMAL and therefore cannot
+support that claim by itself. A dedicated evidence writer/connection is the
+preferred implementation seam so unrelated resumable state is not silently
+upgraded; it must preserve transaction ordering and rollback consistency.
+This is a design contract, not a claim that the current writer provides
+power-cut durability. Re-measure p99 append and integrated run overhead on
+the selected boundary before production acceptance.

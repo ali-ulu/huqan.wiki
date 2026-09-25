@@ -71,3 +71,28 @@ independent; passing them never substitutes for this context gate.
 The next map pass must enumerate **all** in-scope files from the current
 source list, resolve disputed rows from callers and write the manifest before
 any move. A source-only map or this candidate table cannot close #2446.
+
+## Design decision v0.1 — 2026-09-25
+
+The five named contexts remain the complete set of **domain** owners. Add one
+explicit `Platform` owner for entrypoints, composition roots, transport
+adapters, and generic infrastructure. `Platform` is not a sixth domain and may
+not decide Knowledge, Trust, AgentAction, Memory, or Observability policy.
+Every in-scope file has exactly one owner, including Platform files; no
+implicit `shared` or unassigned bucket is permitted.
+
+The ownership manifest is an exhaustive, committed file list generated from
+the same source inventory as the architecture gates. Each row records owner,
+why that owner is correct from source/callers, and any published port it
+imports or exports. A file added without a row fails the gate. A cross-owner
+import may target only an explicitly published port of the target owner;
+imports of its store, transaction, in-memory state, or private implementation
+fail. Platform may compose several ports, but domain code may not import a
+Platform entrypoint. Exceptions must name an import edge, owner, reason, and
+expiry; there is no blanket directory exemption.
+
+This resolves the Host/Platform naming question for the map and gate design.
+It does **not** assign the disputed modules in the candidate table, publish
+the exhaustive map, or satisfy #2446 acceptance. Those remain source/caller
+decisions and an implementation gate; the existing five-context issue wording
+must be read as five domain contexts plus this explicit non-domain owner.
