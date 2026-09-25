@@ -13,6 +13,6 @@ history, tests and CI remain authoritative.
 | Experience hot-path write cost | [Write-cost gate and targets](Experience-Write-Cost-Gate) | [#2375](https://github.com/ali-ulu/huqan/issues/2375); real-run measurement remains open |
 | Experience journal rollback | [Reproduced rollback inconsistency](Experience-Journal-Rollback-Consistency) | [#2894](https://github.com/ali-ulu/huqan/issues/2894); related write-cost gate [#2375](https://github.com/ali-ulu/huqan/issues/2375) |
 | Bounded contexts | [#2446 source decision record](Bounded-Contexts-2446-Source-Decision) | [#2446](https://github.com/ali-ulu/huqan/issues/2446); ownership gate remains open |
+| #2505 control set | [Control-set decision design](2505-Control-Set-Design) | [#2505](https://github.com/ali-ulu/huqan/issues/2505); numeric policy pending owner approval |
 
-The #2505 control-set design is being handled by another agent and is not
-duplicated here. This index does not mark any tracked issue as complete.
+This index does not mark any tracked issue as complete.
