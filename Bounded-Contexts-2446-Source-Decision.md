@@ -17,8 +17,11 @@ of #2446. Live source and CI outrank this Wiki page.
 - #2373 maps eight record surfaces. Trust receipts/provenance and
   Observability telemetry stay distinct; Experience cannot become a ninth
   parallel authority.
-- The storage-portability scope note required by #2446 was not identified
-  during this pass. Its existence and acceptance remain unverified.
+- The required storage-portability scope note is now recorded in #2115
+  (comment 5839289299). It includes Graph JSON, SQLite and Rust behind
+  GraphStorePort; Memory JSON/SQLite behind a separate MemoryStorePort; and
+  leaves `storage.js` operational rows outside both. Implementation is
+  tracked by #2906 and is not yet present.
 
 ## Candidate map from source and callers
 
@@ -96,3 +99,10 @@ It does **not** assign the disputed modules in the candidate table, publish
 the exhaustive map, or satisfy #2446 acceptance. Those remain source/caller
 decisions and an implementation gate; the existing five-context issue wording
 must be read as five domain contexts plus this explicit non-domain owner.
+
+The storage-portability entry condition is now satisfied by the written scope
+decision above, but #2115 requires Phase 1 and Phase 2 to be substantially
+through before the bounded-context gate starts. #2378 has since merged in
+#2905; Phase 1 still has open write-cost and other acceptance work, while the
+Graph/Memory ports are tracked by #2906. #2446 remains an implementation
+epic, not an immediate permission to skip those dependencies.
