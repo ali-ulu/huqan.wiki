@@ -7,9 +7,9 @@ history, tests and CI remain authoritative.
 
 | Work | Wiki design/evidence | GitHub tracking |
 | --- | --- | --- |
-| R3 Phase 2 adapter observation | [Adapter observation contract](R3-Adapter-Observation-Contract) | [#2379](https://github.com/ali-ulu/huqan/issues/2379), runtime [#2388](https://github.com/ali-ulu/huqan/issues/2388) |
-| R3 Phase 3 outcome verification | [Verifier and repair contract](R3-Outcome-Verification-and-Repair) | [#2380](https://github.com/ali-ulu/huqan/issues/2380), runtime [#2389](https://github.com/ali-ulu/huqan/issues/2389) |
-| R3 Phase 5 repair | [Verifier and repair contract](R3-Outcome-Verification-and-Repair) | [#2381](https://github.com/ali-ulu/huqan/issues/2381), runtime [#2391](https://github.com/ali-ulu/huqan/issues/2391) |
+| R3 Phase 2 adapter observation | [Adapter observation contract](R3-Adapter-Observation-Contract) | Design [#2379](https://github.com/ali-ulu/huqan/issues/2379) closed; runtime [#2388](https://github.com/ali-ulu/huqan/issues/2388) open |
+| R3 Phase 3 outcome verification | [Verifier and repair contract](R3-Outcome-Verification-and-Repair) | Design [#2380](https://github.com/ali-ulu/huqan/issues/2380) closed; runtime [#2389](https://github.com/ali-ulu/huqan/issues/2389) open |
+| R3 Phase 5 repair | [Verifier and repair contract](R3-Outcome-Verification-and-Repair) | Design [#2381](https://github.com/ali-ulu/huqan/issues/2381) closed; runtime [#2391](https://github.com/ali-ulu/huqan/issues/2391) open |
 | Experience hot-path write cost | [Write-cost gate and targets](Experience-Write-Cost-Gate) | [#2375](https://github.com/ali-ulu/huqan/issues/2375); real-run measurement remains open |
 | Experience journal rollback | [Reproduced rollback inconsistency](Experience-Journal-Rollback-Consistency) | [#2894](https://github.com/ali-ulu/huqan/issues/2894) closed by [#2897](https://github.com/ali-ulu/huqan/pull/2897); related write-cost gate [#2375](https://github.com/ali-ulu/huqan/issues/2375) remains open |
 | Bounded contexts | [#2446 source decision record](Bounded-Contexts-2446-Source-Decision) | [#2446](https://github.com/ali-ulu/huqan/issues/2446); ownership gate remains open |
