@@ -43,8 +43,9 @@ The repository currently distinguishes these surfaces:
 
 1. **Public static 60-second demo** at `demo/index.html`. It is a backend-free simulation, not live HUQAN engine output.
 2. **Local developer UI** at `public/index.html`, served by `node server.js`.
-3. **Read-only Trust Receipt Viewer** at `/viewer` on the running local server.
-4. **Docs entry surface** at `docs/index.html`.
+3. **Operator Control Room** at `public/control-room/`, served at `/control-room`.
+4. **Read-only Trust Receipt Viewer** at `/viewer` on the running local server.
+5. **Docs entry surface** at `docs/index.html`.
 
 See the canonical source: [docs/product-surfaces.md](https://github.com/ali-ulu/huqan/blob/main/docs/product-surfaces.md).
 

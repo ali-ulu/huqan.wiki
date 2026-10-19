@@ -73,9 +73,10 @@ The security policy identifies these as part of the security-critical surface:
 HUQAN deliberately distinguishes product/runtime surfaces:
 
 - `public/index.html` — local backend-connected developer UI
+- `public/control-room/` — Operator Control Room, served at `/control-room`
 - `/viewer` — read-only Trust Receipt Viewer served by the local server
 - `docs/index.html` — documentation chooser/entry surface
-- planned static public demo — currently absent from the repository
+- `demo/index.html` — backend-free public static demo (present)
 
 This avoids treating every HTML file as a competing product mode.
 

@@ -54,7 +54,7 @@ It governs a different question: whether a specific output or action should be t
 
 ## Product-surface limits
 
-The repository currently has a backend-connected local UI and a read-only receipt viewer. A public static demo is documented as planned but absent.
+The repository ships a backend-connected local UI, an Operator Control Room, a read-only receipt viewer, and a backend-free public static demo (`demo/index.html`).
 
 Do not advertise a static deployable product surface that is not actually present in source.
 

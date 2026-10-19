@@ -8,11 +8,13 @@ HUQAN requires Node.js **22.13.0 or newer**.
 npm install -g huqan
 ```
 
-The package exposes three binaries:
+The package exposes seven binaries:
 
 - `huqan` — CLI
 - `huqan-mcp` — MCP server over stdio
 - `huqan-gate` — pre-execution guard for external agents
+- `huqan-authority` — approval authority (ADR-016)
+- `huqan-cognitive-lab`, `huqan-causal-lab`, `huqan-neural-lab` — experiment CLIs
 
 Optional PDF ingest and PDF receipt export dependencies can be omitted. JSON receipt export is unaffected.
 
